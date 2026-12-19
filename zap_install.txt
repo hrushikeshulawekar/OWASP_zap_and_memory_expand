@@ -1,0 +1,177 @@
+OWASP ZAP Installation Guide – Linux Mint
+
+Tool: OWASP Zed Attack Proxy (ZAP)
+Installation Method: Flatpak
+Tested Version: ZAP 2.17.1
+Operating System: Linux Mint
+VM Environment: VMware Workstation
+
+1. Update Linux Mint
+
+Open Terminal and execute:
+
+bash
+sudo apt update
+sudo apt upgrade -y
+
+2. Check Flatpak Installation
+bash
+flatpak --version
+
+
+If Flatpak is not installed:
+
+bash
+sudo apt install flatpak -y
+
+3. Add Flathub Repository
+
+Flathub provides the Flatpak application repository.
+
+bash
+sudo flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+
+Verify the repository:
+
+bash
+flatpak remotes
+
+4. Install OWASP ZAP
+
+Execute:
+
+bash
+flatpak install flathub org.zaproxy.ZAP
+
+
+When prompted:
+
+text
+Do you want to install it? [Y/n]:
+
+
+Enter:
+
+text
+y
+
+
+Wait for the installation to complete.
+
+Note: The installation downloads the required Flatpak runtime and ZAP application. It can take some time depending on internet speed and available disk space.
+
+5. Verify Installation
+bash
+flatpak list | grep -i zap
+
+
+Expected output:
+
+text
+ZAP  org.zaproxy.ZAP  2.17.1  stable  system
+
+6. Launch OWASP ZAP
+
+Run:
+
+bash
+flatpak run org.zaproxy.ZAP
+
+
+The OWASP ZAP graphical interface should open.
+
+7. Check Application Information
+bash
+flatpak info org.zaproxy.ZAP
+
+8. Useful Flatpak Commands
+Command	Description
+flatpak list	List installed applications
+flatpak update	Update Flatpak applications
+flatpak info org.zaproxy.ZAP	Check ZAP details
+flatpak run org.zaproxy.ZAP	Launch ZAP
+flatpak uninstall org.zaproxy.ZAP	Uninstall ZAP
+9. Troubleshooting
+Installation appears stuck at 100%
+
+Open another terminal and check:
+
+bash
+flatpak list | grep -i zap
+
+
+Check active Flatpak processes:
+
+bash
+ps aux | grep flatpak
+
+
+If ZAP appears in the installed applications list, try launching it:
+
+bash
+flatpak run org.zaproxy.ZAP
+
+Check available disk space
+bash
+df -h
+
+
+Ensure sufficient free storage before installing large applications.
+
+Check Flatpak version
+bash
+flatpak --version
+
+10. VMware Storage Management
+
+If Linux Mint runs inside VMware Workstation and disk space becomes insufficient:
+
+Shut down the VM.
+Open VMware Workstation.
+Select VM Settings → Hard Disk.
+Select Utilities → Expand.
+Increase virtual disk capacity.
+Boot Linux Mint.
+Inspect partitions:
+bash
+lsblk
+
+
+For an ext4 root partition with additional unallocated space immediately after it, the following commands can expand the partition and filesystem:
+
+bash
+sudo apt install cloud-guest-utils -y
+sudo growpart /dev/sda 3
+sudo resize2fs /dev/sda3
+
+
+Only use these commands after verifying the disk layout, backing up the VM, and confirming that the partition can safely be expanded.
+
+Verify:
+
+bash
+df -h
+
+11. Next Learning Objectives
+
+After installation, practice the following using applications you own or have permission to test:
+
+Explore the ZAP Dashboard.
+Understand HTTP and HTTPS proxy configuration.
+Configure Firefox to use the ZAP proxy.
+Import the ZAP CA certificate into a dedicated test browser profile.
+Inspect HTTP requests and responses.
+Perform passive security scanning.
+Generate HTML security reports.
+Integrate ZAP into a Jenkins or GitHub Actions CI/CD pipeline.
+
+Installation Status: Successful
+Application: OWASP ZAP 2.17.1
+Package Manager: Flatpak
+Installation Repository: Flathub
+Launch Command: flatpak run org.zaproxy.ZAP
+
+Official Website: https://www.zaproxy.org/
+
+Official Download: https://www.zaproxy.org/download/
